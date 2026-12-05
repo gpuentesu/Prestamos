@@ -18,6 +18,10 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip                           # guarda las descargas de pip entre ejecuciones
       - run: pip install -r requirements.txt && pytest
+      - name: Intentar imprimir el secreto
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: echo "El valor de JWT_SECRET es $JWT_SECRET"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

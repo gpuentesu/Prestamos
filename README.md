@@ -47,3 +47,4 @@ python -m build
 - La rama `main` esta protegida: los cambios entran por pull request con el check de pruebas en verde.
 - Los reportes de pruebas y cobertura se publican como artefacto `reportes`.
 - El job `test` corre en Python 3.12 y 3.13; el job `build` publica el paquete como artefacto `aplicacion`.
+- `.github/workflows/release.yml`: al subir una etiqueta `v*` prueba, construye y publica la release.
