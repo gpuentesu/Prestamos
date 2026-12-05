@@ -31,14 +31,14 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# Todas las pruebas (el mismo comando que ejecuta el pipeline)
+# Todas las pruebas con cobertura (el mismo comando que ejecuta el pipeline).
+# Falla si la cobertura de lineas baja del 80 %. Deja los reportes en reportes/
 pytest
-
-# Cobertura de domain y data, en terminal y en HTML (carpeta htmlcov/)
-pytest --cov=domain --cov=data --cov-report=term-missing --cov-report=html
-start htmlcov\\index.html
+start reportes\\cobertura\\index.html
 ```
 
 ## Integracion y entrega continua
 
 - `.github/workflows/ci.yml`: en cada push a `main` y en cada pull request ejecuta las pruebas.
+- La rama `main` esta protegida: los cambios entran por pull request con el check de pruebas en verde.
+- Los reportes de pruebas y cobertura se publican como artefacto `reportes`.
