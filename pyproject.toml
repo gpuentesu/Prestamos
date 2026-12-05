@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prestamos"
+version = "0.7.0"
+description = "Dominio de prestamo de equipos de los Laboratorios 6 y 7 de Ingenieria de Software II"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28"]
+
+[tool.setuptools]
+packages = ["domain", "data"]

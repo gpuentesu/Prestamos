@@ -8,14 +8,31 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']               # dos versiones en paralelo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt && pytest
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reportes-${{ matrix.python }}      # un nombre por variante de la matriz
+          path: reportes/
+
+  build:
+    needs: test                                # espera a que pasen las dos variantes
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - run: pip install -r requirements.txt && pytest   # falla si la cobertura baja del 80 %
+      - run: pip install build && python -m build   # crea el .whl y el .tar.gz en dist/
       - uses: actions/upload-artifact@v7
-        if: always()                           # se ejecuta aunque las pruebas fallen
         with:
-          name: reportes
-          path: reportes/
+          name: aplicacion
+          path: dist/
