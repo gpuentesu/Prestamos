@@ -1,7 +1,9 @@
-# Prestamos-1
+![CI](https://github.com/gpuentesu/Prestamos-67/actions/workflows/ci.yml/badge.svg)
 
-Laboratorio 6 de Ingenieria de Software II: pruebas unitarias, TDD, dobles de prueba,
-pruebas de integracion y cobertura sobre el dominio de prestamo de equipos.
+# Prestamos-67
+
+Laboratorios 6 y 7 de Ingenieria de Software II: pruebas unitarias, TDD, dobles de prueba,
+pruebas de integracion, cobertura y CI/CD con GitHub Actions sobre el dominio de prestamo de equipos.
 
 ## Stack
 
@@ -12,6 +14,7 @@ pruebas de integracion y cobertura sobre el dominio de prestamo de equipos.
 | Cliente HTTP con JSON | httpx 0.28 | Cliente del adaptador `DisponibilidadEquiposHttp` y `response.json()` |
 | Servidor HTTP de prueba | pytest-httpserver 1.2 | Servidor HTTP real en localhost para las pruebas de integracion |
 | Cobertura | coverage.py con pytest-cov 7.1 | Reporte en terminal y en HTML |
+| CI/CD | GitHub Actions | Pipeline de pruebas, construccion y releases |
 
 ## Estructura
 
@@ -28,13 +31,14 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# Todas las pruebas
+# Todas las pruebas (el mismo comando que ejecuta el pipeline)
 pytest
 
 # Cobertura de domain y data, en terminal y en HTML (carpeta htmlcov/)
 pytest --cov=domain --cov=data --cov-report=term-missing --cov-report=html
-start htmlcov\index.html
+start htmlcov\\index.html
 ```
 
-En Linux o macOS se activa el entorno con `source .venv/bin/activate` y se abre el reporte con
-`open htmlcov/index.html` o `xdg-open htmlcov/index.html`.
+## Integracion y entrega continua
+
+- `.github/workflows/ci.yml`: en cada push a `main` y en cada pull request ejecuta las pruebas.
