@@ -35,6 +35,10 @@ pip install -r requirements.txt
 # Falla si la cobertura de lineas baja del 80 %. Deja los reportes en reportes/
 pytest
 start reportes\\cobertura\\index.html
+
+# Construir el paquete (.whl y .tar.gz en dist/)
+pip install build
+python -m build
 ```
 
 ## Integracion y entrega continua
@@ -42,3 +46,4 @@ start reportes\\cobertura\\index.html
 - `.github/workflows/ci.yml`: en cada push a `main` y en cada pull request ejecuta las pruebas.
 - La rama `main` esta protegida: los cambios entran por pull request con el check de pruebas en verde.
 - Los reportes de pruebas y cobertura se publican como artefacto `reportes`.
+- El job `test` corre en Python 3.12 y 3.13; el job `build` publica el paquete como artefacto `aplicacion`.
